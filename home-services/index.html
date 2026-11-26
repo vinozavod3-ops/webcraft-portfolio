@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrimeFlow HVAC & Plumbing — 24/7 Emergency Service Chicago</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0b1d39;
+      --navy-2: #12294d;
+      --orange: #e84c1e;
+      --orange-dark: #c93b12;
+      --green: #15803d;
+      --bg: #ffffff;
+      --soft: #f4f6f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #dbe2ea;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.5;
+      min-height: 100dvh; -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Urgent US Contractor Dispatch Strip */
+    .dispatch-bar {
+      background: #071226; color: #e2e8f0; font-size: 0.79rem; font-weight: 600;
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .dispatch-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .live-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e; margin-right: 6px; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: #fff; border-bottom: 2px solid var(--navy);
+      box-shadow: 0 4px 16px rgba(11, 29, 57, 0.06);
+    }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand {
+      display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy);
+    }
+    .brand-shield {
+      width: 40px; height: 40px; border-radius: 8px; background: var(--navy); color: #fff;
+      display: grid; place-items: center;
+    }
+    .brand-text strong {
+      display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem;
+      letter-spacing: 0.02em; line-height: 1; text-transform: uppercase;
+    }
+    .brand-text small { font-size: 0.72rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .lang-pill { display: inline-flex; background: var(--soft); border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 0.75rem; font-weight: 800; padding: 6px 10px; border-radius: 6px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--navy); color: #fff; }
+
+    .call-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--orange); color: #fff; text-decoration: none;
+      font-weight: 800; font-size: 0.96rem; min-height: 46px; padding: 10px 18px;
+      border-radius: 8px; font-variant-numeric: tabular-nums;
+      box-shadow: 0 6px 18px rgba(232, 76, 30, 0.28); transition: 0.16s;
+    }
+    .call-cta:hover { background: var(--orange-dark); }
+
+    /* High-Conversion Dark Navy Hero Band */
+    .hero-band {
+      background: linear-gradient(125deg, var(--navy) 0%, var(--navy-2) 65%, #193763 100%);
+      color: #fff; padding: 54px 0 60px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 36px; align-items: center; }
+    .rating-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      padding: 7px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero-band h1 {
+      font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase;
+      font-size: clamp(2.5rem, 5vw, 4rem); line-height: 0.98; letter-spacing: 0.01em; margin-bottom: 16px;
+    }
+    .hero-band p.lead { color: #cbd5e1; font-size: 1.03rem; max-width: 540px; margin-bottom: 24px; }
+
+    /* Dual CTA Strategy (Phone + Online) */
+    .dual-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .btn-call-lg {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--orange); color: #fff; text-decoration: none;
+      font-weight: 800; font-size: 1.04rem; min-height: 54px; padding: 12px 24px;
+      border-radius: 10px; font-variant-numeric: tabular-nums;
+      box-shadow: 0 10px 24px rgba(232, 76, 30, 0.35);
+    }
+    .btn-call-lg:hover { background: var(--orange-dark); }
+    .btn-schedule {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      text-decoration: none; font-weight: 700; font-size: 0.96rem; min-height: 54px; padding: 12px 22px;
+      border-radius: 10px;
+    }
+    .btn-schedule:hover { background: rgba(255,255,255,0.18); }
+
+    .trust-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 0.82rem; font-weight: 600; color: #e2e8f0;
+    }
+
+    /* Fast 3-Field Form Card */
+    .lead-box {
+      background: #fff; color: var(--ink); border-radius: 14px; padding: 26px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.32);
+    }
+    .lead-box h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.75rem; text-transform: uppercase; color: var(--navy); line-height: 1.05; }
+    .lead-sub { color: var(--muted); font-size: 0.84rem; margin: 4px 0 16px; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--navy); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%; min-height: 44px; padding: 9px 12px; border-radius: 8px;
+      border: 1.5px solid var(--border); font-size: 16px; font-family: inherit;
+    }
+    .rate-box {
+      background: var(--soft); border-left: 4px solid var(--orange);
+      padding: 10px 12px; border-radius: 6px; margin: 12px 0;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; font-weight: 700;
+    }
+    .rate-box strong { color: var(--orange); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+    .submit-btn {
+      width: 100%; min-height: 48px; border: none; border-radius: 8px;
+      background: var(--navy); color: #fff; font-weight: 800; font-size: 0.96rem; cursor: pointer;
+    }
+    .submit-btn:hover { background: var(--navy-2); }
+    .ok-msg {
+      display: none; margin-top: 12px; padding: 12px; border-radius: 8px;
+      background: #dcfce7; color: #14532d; font-size: 0.86rem; font-weight: 700;
+    }
+
+    /* Classic US Contractor Coupon Row */
+    .coupons { padding: 42px 0 28px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .coupon {
+      border: 2px dashed var(--orange); background: #fff7ed; border-radius: 14px;
+      padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .coupon-val {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 2.3rem; font-weight: 800;
+      color: var(--orange); line-height: 1; font-variant-numeric: tabular-nums;
+    }
+    .claim-btn {
+      border: 1.5px solid var(--navy); background: #fff; color: var(--navy);
+      font-weight: 800; font-size: 0.82rem; padding: 10px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    }
+    .claim-btn:hover { background: var(--navy); color: #fff; }
+
+    /* Services + Geo Coverage */
+    .sec { padding: 36px 0 56px; }
+    .sec-title { font-family: 'Barlow Condensed', sans-serif; font-size: 2.1rem; text-transform: uppercase; color: var(--navy); margin-bottom: 18px; }
+    .srv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .srv-card {
+      background: var(--soft); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    }
+    .srv-card h3 { font-size: 1rem; color: var(--navy); margin: 10px 0 6px; }
+    .srv-card p { font-size: 0.86rem; color: var(--muted); }
+
+    .geo-box {
+      margin-top: 32px; background: var(--navy); color: #fff; border-radius: 14px; padding: 26px 28px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .geo-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .geo-chips span {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 0 88px; color: var(--muted); font-size: 0.84rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+
+    /* Sticky Mobile Call/Book Bar */
+    .mobile-bar {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+      background: #fff; border-top: 1px solid var(--border); padding: 10px 14px;
+      grid-template-columns: 1fr 1fr; gap: 10px; box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .coupons { grid-template-columns: 1fr; }
+      .srv-grid { grid-template-columns: repeat(2, 1fr); }
+      .call-cta { display: none; }
+      .mobile-bar { display: grid; }
+    }
+    @media (max-width: 520px) {
+      .srv-grid, .trust-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dispatch-bar">
+    <div class="container dispatch-inner">
+      <div><span class="live-dot"></span><span data-i18n="top_l">3 Trucks Ready Near Greater Chicago Right Now • Avg Arrival 45 Min</span></div>
+      <div data-i18n="top_r">Illinois License #IL-89421 • BBB A+ Accredited</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="../index.html" class="brand">
+        <span class="brand-shield">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>PrimeFlow Pro</strong>
+          <small data-i18n="brand_sub">HVAC • Plumbing • Electrical</small>
+        </span>
+      </a>
+      <div class="nav-right">
+        <div class="lang-pill">
+          <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+        </div>
+        <a href="tel:+13125550147" class="call-cta">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>(312) 555-0147</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="container hero-grid">
+      <div>
+        <div class="rating-pill">
+          <span style="color:#fbbf24;">★★★★★</span>
+          <span data-i18n="rating">4.9 Google Rating (340+ Verified Chicago Homeowners)</span>
+        </div>
+        <h1 data-i18n="h1">24/7 Emergency HVAC &amp; Plumbing Repair in Chicago</h1>
+        <p class="lead" data-i18n="lead">Upfront flat-rate pricing before we turn a single wrench. Fully stocked service vans for same-day, first-visit fixes — no overtime surprise fees.</p>
+        <div class="dual-cta">
+          <a href="tel:+13125550147" class="btn-call-lg" data-i18n="cta_call">Call Now: (312) 555-0147</a>
+          <a href="#dispatch" class="btn-schedule" data-i18n="cta_book">Schedule Online</a>
+        </div>
+        <div class="trust-row">
+          <div data-i18n="tr1">✓ Licensed &amp; Bonded Techs</div>
+          <div data-i18n="tr2">✓ 2-Year Parts &amp; Labor Warranty</div>
+          <div data-i18n="tr3">✓ Upfront Written Quote</div>
+        </div>
+      </div>
+
+      <div class="lead-box" id="dispatch">
+        <h2 data-i18n="f_t">Fast 5-Minute Callback</h2>
+        <div class="lead-sub" data-i18n="f_sub">Tell us what broke — get a flat-rate range &amp; arrival window.</div>
+        <form onsubmit="submitLead(event)">
+          <div class="field">
+            <label data-i18n="l_srv">What Needs Fixing?</label>
+            <select id="srv" onchange="updateRate()">
+              <option value="89-165" data-i18n="o1">AC / Furnace Not Working</option>
+              <option value="79-145" data-i18n="o2">Pipe Leak / Clogged Drain</option>
+              <option value="120-260" data-i18n="o3">Water Heater Repair</option>
+              <option value="95-190" data-i18n="o4">Breaker / Electrical Issue</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="l_zip">Your ZIP Code</label>
+            <input type="text" id="zipIn" required placeholder="60611" />
+          </div>
+          <div class="field">
+            <label data-i18n="l_phone">Mobile Number</label>
+            <input type="tel" required placeholder="(312) 555-0147" />
+          </div>
+          <div class="rate-box">
+            <span data-i18n="est_lbl">Typical Flat Rate:</span>
+            <strong id="rateOut">$89 – $165</strong>
+          </div>
+          <button type="submit" class="submit-btn" data-i18n="f_btn">Dispatch Nearest Technician →</button>
+          <div class="ok-msg" id="okMsg" data-i18n="ok_msg">Request received! Live Chicago dispatcher will call you within 5 minutes.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="coupons">
+      <div class="coupon">
+        <div>
+          <div class="coupon-val" data-i18n="cp1_v">$50 OFF</div>
+          <div style="font-weight:700;margin-top:4px;" data-i18n="cp1_t">Any HVAC or Plumbing Repair Today</div>
+          <div style="font-size:0.8rem;color:var(--muted);" data-i18n="cp1_d">Valid for new residential customers. Mention code FLOW50.</div>
+        </div>
+        <button class="claim-btn" onclick="claimCoupon('FLOW50')" data-i18n="claim">Claim Offer</button>
+      </div>
+      <div class="coupon">
+        <div>
+          <div class="coupon-val" data-i18n="cp2_v">$0 FEE</div>
+          <div style="font-weight:700;margin-top:4px;" data-i18n="cp2_t">Free Service Call With Any Repair</div>
+          <div style="font-size:0.8rem;color:var(--muted);" data-i18n="cp2_d">Diagnostic fee waived 100% when you approve the repair.</div>
+        </div>
+        <button class="claim-btn" onclick="claimCoupon('FREE-DIAG')" data-i18n="claim">Claim Offer</button>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-title" data-i18n="srv_h">Complete Home Systems Repair</h2>
+      <div class="srv-grid">
+        <div class="srv-card">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e84c1e" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+          <h3 data-i18n="s1_t">Heating &amp; Cooling</h3>
+          <p data-i18n="s1_d">Emergency AC, furnace, heat pump &amp; thermostat repair for all brands.</p>
+        </div>
+        <div class="srv-card">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e84c1e" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          <h3 data-i18n="s2_t">Plumbing &amp; Drains</h3>
+          <p data-i18n="s2_d">Burst pipe shutoff, hydro-jetting, sump pumps &amp; tankless heaters.</p>
+        </div>
+        <div class="srv-card">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e84c1e" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <h3 data-i18n="s3_t">Licensed Electrical</h3>
+          <p data-i18n="s3_d">200A panel upgrades, EV home chargers, and circuit diagnostics.</p>
+        </div>
+        <div class="srv-card">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e84c1e" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <h3 data-i18n="s4_t">Annual Protection Plan</h3>
+          <p data-i18n="s4_d">2 seasonal tune-ups/year + priority front-of-line emergency dispatch.</p>
+        </div>
+      </div>
+
+      <div class="geo-box">
+        <div>
+          <strong style="font-size:1.08rem;" data-i18n="geo_t">Proudly Serving Greater Chicago &amp; Suburbs</strong>
+          <div style="font-size:0.84rem;color:#cbd5e1;margin-top:3px;" data-i18n="geo_d">Locally owned, background-checked technicians — never outsourced.</div>
+        </div>
+        <div class="geo-chips">
+          <span>Downtown Chicago</span><span>Naperville</span><span>Evanston</span><span>Oak Park</span><span>Schaumburg</span><span>Skokie</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 PrimeFlow Home Services LLC • Licensed #IL-89421</div>
+      <div data-i18n="foot">24/7 Emergency Dispatch: (312) 555-0147</div>
+    </footer>
+  </main>
+
+  <div class="mobile-bar">
+    <a href="tel:+13125550147" class="btn-call-lg" style="min-height:46px;font-size:0.9rem;padding:8px;" data-i18n="m_call">Call Now</a>
+    <a href="#dispatch" class="submit-btn" style="display:grid;place-items:center;text-decoration:none;font-size:0.9rem;" data-i18n="m_book">Book Online</a>
+  </div>
+
+  <script>
+    function updateRate() {
+      const [a, b] = document.getElementById('srv').value.split('-');
+      document.getElementById('rateOut').textContent = `$${a} – $${b}`;
+    }
+    function submitLead(e) { e.preventDefault(); document.getElementById('okMsg').style.display = 'block'; }
+    function claimCoupon(code) {
+      document.getElementById('zipIn').focus();
+      document.getElementById('okMsg').style.display = 'block';
+      document.getElementById('okMsg').textContent = (document.documentElement.lang === 'ru'
+        ? `Купон ${code} применён! Оставьте номер выше для расчёта со скидкой.`
+        : `Coupon ${code} applied! Enter your number above to claim your discount.`);
+    }
+
+    const DICT = {
+      en: {
+        top_l:'3 Trucks Ready Near Greater Chicago Right Now • Avg Arrival 45 Min',
+        top_r:'Illinois License #IL-89421 • BBB A+ Accredited',
+        brand_sub:'HVAC • Plumbing • Electrical',
+        rating:'4.9 Google Rating (340+ Verified Chicago Homeowners)',
+        h1:'24/7 Emergency HVAC & Plumbing Repair in Chicago',
+        lead:'Upfront flat-rate pricing before we turn a single wrench. Fully stocked service vans for same-day, first-visit fixes — no overtime surprise fees.',
+        cta_call:'Call Now: (312) 555-0147', cta_book:'Schedule Online',
+        tr1:'✓ Licensed & Bonded Techs', tr2:'✓ 2-Year Parts & Labor Warranty', tr3:'✓ Upfront Written Quote',
+        f_t:'Fast 5-Minute Callback', f_sub:'Tell us what broke — get a flat-rate range & arrival window.',
+        l_srv:'What Needs Fixing?', o1:'AC / Furnace Not Working', o2:'Pipe Leak / Clogged Drain', o3:'Water Heater Repair', o4:'Breaker / Electrical Issue',
+        l_zip:'Your ZIP Code', l_phone:'Mobile Number', est_lbl:'Typical Flat Rate:',
+        f_btn:'Dispatch Nearest Technician →', ok_msg:'Request received! Live Chicago dispatcher will call you within 5 minutes.',
+        cp1_v:'$50 OFF', cp1_t:'Any HVAC or Plumbing Repair Today', cp1_d:'Valid for new residential customers. Mention code FLOW50.',
+        cp2_v:'$0 FEE', cp2_t:'Free Service Call With Any Repair', cp2_d:'Diagnostic fee waived 100% when you approve the repair.',
+        claim:'Claim Offer', srv_h:'Complete Home Systems Repair',
+        s1_t:'Heating & Cooling', s1_d:'Emergency AC, furnace, heat pump & thermostat repair for all brands.',
+        s2_t:'Plumbing & Drains', s2_d:'Burst pipe shutoff, hydro-jetting, sump pumps & tankless heaters.',
+        s3_t:'Licensed Electrical', s3_d:'200A panel upgrades, EV home chargers, and circuit diagnostics.',
+        s4_t:'Annual Protection Plan', s4_d:'2 seasonal tune-ups/year + priority front-of-line emergency dispatch.',
+        geo_t:'Proudly Serving Greater Chicago & Suburbs', geo_d:'Locally owned, background-checked technicians — never outsourced.',
+        foot:'24/7 Emergency Dispatch: (312) 555-0147', m_call:'Call Now', m_book:'Book Online'
+      },
+      ru: {
+        top_l:'Сейчас свободны 3 экипажа • Среднее время приезда 45 минут',
+        top_r:'Лицензия #IL-89421 • Рейтинг BBB A+',
+        brand_sub:'Климат • Сантехника • Электрика',
+        rating:'4.9 Рейтинг Google (340+ подтверждённых отзывов)',
+        h1:'Срочный ремонт HVAC и сантехники 24/7 в Чикаго',
+        lead:'Фиксированная смета до начала работ. Укомплектованные машины для ремонта за 1 визит без доплат за срочность.',
+        cta_call:'Позвонить: (312) 555-0147', cta_book:'Записаться онлайн',
+        tr1:'✓ Лицензированные мастера', tr2:'✓ Гарантия 2 года на работы', tr3:'✓ Письменная смета заранее',
+        f_t:'Обратный звонок за 5 минут', f_sub:'Укажите проблему — сразу назовём цену и время прибытия.',
+        l_srv:'Что нужно починить?', o1:'Кондиционер / Отопление', o2:'Протечка / Засор сантехники', o3:'Ремонт водонагревателя', o4:'Электрика / Автоматы',
+        l_zip:'Ваш индекс / Район', l_phone:'Номер телефона', est_lbl:'Типовая стоимость:',
+        f_btn:'Вызвать ближайшего мастера →', ok_msg:'Заявка принята! Диспетчер перезвонит вам в течение 5 минут.',
+        cp1_v:'-$50', cp1_t:'Скидка на любой ремонт сегодня', cp1_d:'Для новых клиентов. Назовите промокод FLOW50.',
+        cp2_v:'$0 ВЫЕЗД', cp2_t:'Бесплатная диагностика при ремонте', cp2_d:'Выезд мастера 0$ при согласовании ремонта.',
+        claim:'Забрать купон', srv_h:'Полный спектр ремонта для дома',
+        s1_t:'Отопление и кондиционеры', s1_d:'Срочный ремонт кондиционеров, печей, тепловых насосов и термостатов.',
+        s2_t:'Сантехника и трубы', s2_d:'Устранение протечек, прочистка, насосы и проточные бойлеры.',
+        s3_t:'Лицензированная электрика', s3_d:'Замена щитков 200А, установка зарядок EV и диагностика проводки.',
+        s4_t:'Годовое обслуживание', s4_d:'2 сезонных ТО в год + приоритетный выезд без очереди.',
+        geo_t:'Обслуживаем весь Большой Чикаго и пригороды', geo_d:'Собственный штат проверенных мастеров без посредников.',
+        foot:'Диспетчерская 24/7: (312) 555-0147', m_call:'Позвонить', m_book:'Онлайн-заявка'
+      }
+    };
+    function setLang(lang) {
+      const l = DICT[lang] ? lang : 'en';
+      document.documentElement.lang = l;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (DICT[l][k]) el.textContent = DICT[l][k];
+      });
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang') === l));
+    }
+    setLang(new URLSearchParams(location.search).get('lang') || 'en');
+  </script>
+</body>
+</html>

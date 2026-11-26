@@ -1,0 +1,4 @@
+# Keep private sales scripts out of public GitHub Pages repo
+SALES_PLAYBOOK.md
+.DS_Store
+Thumbs.db

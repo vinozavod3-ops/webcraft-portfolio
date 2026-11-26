@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebCraft Studio — High-Converting Landing Pages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 1.15rem; color: var(--ink);
+      display: flex; align-items: center; gap: 10px; text-decoration: none;
+    }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 0.95rem;
+    }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .lang-switch {
+      display: inline-flex; background: #f1f5f9; border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+      cursor: pointer; transition: 0.18s ease;
+    }
+    .lang-btn.active { background: var(--ink); color: #fff; }
+
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid #99f6e4; border-radius: 999px;
+      padding: 6px 14px; font-size: 0.82rem; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      font-weight: 800; line-height: 1.12; letter-spacing: -0.03em;
+      max-width: 780px; margin: 0 auto 18px;
+    }
+    .hero p {
+      color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.15rem);
+      max-width: 620px; margin: 0 auto 28px;
+    }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    }
+    .pill {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 600; color: var(--ink);
+    }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px; padding: 20px 0 64px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+      border-color: #cbd5e1;
+    }
+    .preview {
+      height: 200px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .preview.dental { background: linear-gradient(135deg, #223f36 0%, #2f564a 60%, #b8734d 140%); color: #fdfbf8; }
+    .preview.auto { background: linear-gradient(135deg, #070709 0%, #141419 65%, #3d311c 135%); color: #f8fafc; }
+    .preview.home { background: linear-gradient(135deg, #0b1d39 0%, #12294d 65%, #e84c1e 145%); color: #fff; }
+    .preview-tag {
+      align-self: flex-start; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(8px);
+    }
+    .preview-title {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.45rem; font-weight: 800; line-height: 1.2;
+    }
+    .preview-sub { font-size: 0.86rem; opacity: 0.88; margin-top: 4px; }
+
+    .card-body { padding: 22px; display: flex; flex-direction: column; flex: 1; gap: 14px; }
+    .card-desc { color: var(--muted); font-size: 0.93rem; }
+    .features { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 0.86rem; color: var(--ink); }
+    .features li { display: flex; align-items: center; gap: 8px; }
+    .check { color: #059669; font-weight: 800; }
+    .card-actions {
+      margin-top: auto; padding-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; font-weight: 700; font-size: 0.88rem;
+      min-height: 44px; padding: 10px 14px; border-radius: 12px; transition: 0.18s ease;
+    }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: #1e293b; }
+    .btn-outline { background: #f8fafc; color: var(--ink); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; border-color: #94a3b8; }
+
+    .pricing {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 36px 28px; margin-bottom: 56px;
+    }
+    .pricing h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; text-align: center; margin-bottom: 8px;
+    }
+    .pricing-sub { text-align: center; color: var(--muted); margin-bottom: 28px; font-size: 0.95rem; }
+    .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .tier {
+      border: 1px solid var(--border); border-radius: 16px; padding: 22px; background: #fcfcfd;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .tier.featured { border-color: var(--accent); background: var(--accent-soft); }
+    .tier-price {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.9rem; font-weight: 800;
+      font-variant-numeric: tabular-nums; color: var(--ink);
+    }
+    .tier-name { font-weight: 700; font-size: 1rem; }
+    .tier-desc { font-size: 0.86rem; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0; text-align: center;
+      color: var(--muted); font-size: 0.86rem;
+    }
+    @media (max-width: 520px) {
+      .hero { padding: 48px 0 32px; }
+      .card-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-mark">W</span>
+        <span>WebCraft Studio</span>
+      </a>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow" data-i18n="eyebrow">Live Interactive Portfolio • Delivered in 48 Hours</div>
+      <h1 data-i18n="hero_title">High-Converting 1-Page Websites for Local Businesses</h1>
+      <p data-i18n="hero_desc">Fast, mobile-first landing pages built to turn visitors into booked calls and WhatsApp/SMS leads. Every demo below supports instant EN / RU switching.</p>
+      <div class="hero-badges">
+        <span class="pill" data-i18n="b1">⚡ 48-Hour Delivery</span>
+        <span class="pill" data-i18n="b2">📱 100% Mobile Optimized</span>
+        <span class="pill" data-i18n="b3">🌐 Bilingual Ready (EN / RU)</span>
+        <span class="pill" data-i18n="b4">🔒 Free SSL & Fast Hosting</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <!-- Demo 1 -->
+      <article class="card">
+        <div class="preview dental">
+          <span class="preview-tag" data-i18n="d1_tag">Healthcare & Clinics</span>
+          <div>
+            <div class="preview-title">Lumina Dental</div>
+            <div class="preview-sub" data-i18n="d1_sub">Cosmetic & Family Dentistry • Miami, FL</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc" data-i18n="d1_desc">Clean clinical luxury design built for dental clinics and medical practices to book new patients online.</p>
+          <ul class="features">
+            <li><span class="check">✓</span> <span data-i18n="d1_f1">Interactive booking modal + time slots</span></li>
+            <li><span class="check">✓</span> <span data-i18n="d1_f2">Transparent service pricing & FAQ</span></li>
+            <li><span class="check">✓</span> <span data-i18n="d1_f3">Instant EN / RU language switcher</span></li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="./dental/index.html?lang=en">🇺🇸 Demo (EN)</a>
+            <a class="btn btn-outline" href="./dental/index.html?lang=ru">🇷🇺 Демо (RU)</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Demo 2 -->
+      <article class="card">
+        <div class="preview auto">
+          <span class="preview-tag" style="color:#fbbf24" data-i18n="d2_tag">Automotive & Detailing</span>
+          <div>
+            <div class="preview-title">Apex Auto Lab</div>
+            <div class="preview-sub" data-i18n="d2_sub">Ceramic Coating & Detailing • Austin, TX</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc" data-i18n="d2_desc">Bold dark-luxury aesthetic with a live interactive quote calculator by vehicle size and package.</p>
+          <ul class="features">
+            <li><span class="check">✓</span> <span data-i18n="d2_f1">Live price calculator (Sedan / SUV / Truck)</span></li>
+            <li><span class="check">✓</span> <span data-i18n="d2_f2">Package comparison + instant booking</span></li>
+            <li><span class="check">✓</span> <span data-i18n="d2_f3">Instant EN / RU language switcher</span></li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="./auto/index.html?lang=en">🇺🇸 Demo (EN)</a>
+            <a class="btn btn-outline" href="./auto/index.html?lang=ru">🇷🇺 Демо (RU)</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Demo 3 -->
+      <article class="card">
+        <div class="preview home">
+          <span class="preview-tag" style="background:rgba(234,88,12,0.85)" data-i18n="d3_tag">Home Services & HVAC</span>
+          <div>
+            <div class="preview-title">PrimeFlow Pro</div>
+            <div class="preview-sub" data-i18n="d3_sub">24/7 HVAC, Plumbing & Repair • Chicago, IL</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc" data-i18n="d3_desc">High-trust American local service layout engineered for emergency calls and instant quote requests.</p>
+          <ul class="features">
+            <li><span class="check">✓</span> <span data-i18n="d3_f1">Instant service & urgency estimator</span></li>
+            <li><span class="check">✓</span> <span data-i18n="d3_f2">Verified review cards & service guarantees</span></li>
+            <li><span class="check">✓</span> <span data-i18n="d3_f3">Instant EN / RU language switcher</span></li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="./home-services/index.html?lang=en">🇺🇸 Demo (EN)</a>
+            <a class="btn btn-outline" href="./home-services/index.html?lang=ru">🇷🇺 Демо (RU)</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="pricing">
+      <h2 data-i18n="p_title">Simple Transparent Pricing</h2>
+      <p class="pricing-sub" data-i18n="p_sub">Zero monthly platform fees. Delivered ready to launch on your domain.</p>
+      <div class="tier-grid">
+        <div class="tier">
+          <div class="tier-name" data-i18n="t1_name">Starter Landing</div>
+          <div class="tier-price">$100</div>
+          <div class="tier-desc" data-i18n="t1_desc">1-page responsive website, 1 language, contact form / WhatsApp button, 48h delivery.</div>
+        </div>
+        <div class="tier featured">
+          <div class="tier-name" data-i18n="t2_name">Business Pro (Most Popular)</div>
+          <div class="tier-price">$160</div>
+          <div class="tier-desc" data-i18n="t2_desc">Custom brand design, interactive calculator or booking modal, bilingual EN/RU, SEO setup.</div>
+        </div>
+        <div class="tier">
+          <div class="tier-name" data-i18n="t3_name">Full Launch + Telegram Alerts</div>
+          <div class="tier-price">$240</div>
+          <div class="tier-desc" data-i18n="t3_desc">Everything in Pro + custom domain connection, instant Telegram/Email lead notifications, 30 days support.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" data-i18n="footer">© 2026 WebCraft Studio • Fast High-Converting Landing Pages</div>
+  </footer>
+
+  <script>
+    const DICT = {
+      en: {
+        eyebrow: 'Live Interactive Portfolio • Delivered in 48 Hours',
+        hero_title: 'High-Converting 1-Page Websites for Local Businesses',
+        hero_desc: 'Fast, mobile-first landing pages built to turn visitors into booked calls and WhatsApp/SMS leads. Every demo below supports instant EN / RU switching.',
+        b1: '⚡ 48-Hour Delivery', b2: '📱 100% Mobile Optimized', b3: '🌐 Bilingual Ready (EN / RU)', b4: '🔒 Free SSL & Fast Hosting',
+        d1_tag: 'Healthcare & Clinics', d1_sub: 'Cosmetic & Family Dentistry • Miami, FL',
+        d1_desc: 'Clean clinical luxury design built for dental clinics and medical practices to book new patients online.',
+        d1_f1: 'Interactive booking modal + time slots', d1_f2: 'Transparent service pricing & FAQ', d1_f3: 'Instant EN / RU language switcher',
+        d2_tag: 'Automotive & Detailing', d2_sub: 'Ceramic Coating & Detailing • Austin, TX',
+        d2_desc: 'Bold dark-luxury aesthetic with a live interactive quote calculator by vehicle size and package.',
+        d2_f1: 'Live price calculator (Sedan / SUV / Truck)', d2_f2: 'Package comparison + instant booking', d2_f3: 'Instant EN / RU language switcher',
+        d3_tag: 'Home Services & HVAC', d3_sub: '24/7 HVAC, Plumbing & Repair • Chicago, IL',
+        d3_desc: 'High-trust American local service layout engineered for emergency calls and instant quote requests.',
+        d3_f1: 'Instant service & urgency estimator', d3_f2: 'Verified review cards & service guarantees', d3_f3: 'Instant EN / RU language switcher',
+        p_title: 'Simple Transparent Pricing', p_sub: 'Zero monthly platform fees. Delivered ready to launch on your domain.',
+        t1_name: 'Starter Landing', t1_desc: '1-page responsive website, 1 language, contact form / WhatsApp button, 48h delivery.',
+        t2_name: 'Business Pro (Most Popular)', t2_desc: 'Custom brand design, interactive calculator or booking modal, bilingual EN/RU, SEO setup.',
+        t3_name: 'Full Launch + Telegram Alerts', t3_desc: 'Everything in Pro + custom domain connection, instant Telegram/Email lead notifications, 30 days support.',
+        footer: '© 2026 WebCraft Studio • Fast High-Converting Landing Pages'
+      },
+      ru: {
+        eyebrow: 'Живое интерактивное портфолио • Готово за 48 часов',
+        hero_title: 'Продающие 1-страничные сайты для бизнеса',
+        hero_desc: 'Быстрые, адаптивные лендинги, которые превращают посетителей в заявки и звонки. Каждый демо-сайт ниже работает на двух языках (EN / RU).',
+        b1: '⚡ Запуск за 48 часов', b2: '📱 Идеально на телефонах', b3: '🌐 Двуязычность (EN / RU)', b4: '🔒 Бесплатный SSL и хостинг',
+        d1_tag: 'Медицина и клиники', d1_sub: 'Стоматологическая клиника • Майами',
+        d1_desc: 'Светлый премиальный дизайн для стоматологий и клиник с удобной онлайн-записью пациентов.',
+        d1_f1: 'Интерактивная запись + выбор времени', d1_f2: 'Прозрачный прайс-лист и частые вопросы', d1_f3: 'Мгновенный переключатель EN / RU',
+        d2_tag: 'Автосервис и детейлинг', d2_sub: 'Керамика и детейлинг • Остин',
+        d2_desc: 'Выразительный тёмный стиль с живым калькулятором стоимости по классу авто и пакету услуг.',
+        d2_f1: 'Живой калькулятор (Седан / Кроссовер / Джип)', d2_f2: 'Сравнение пакетов + мгновенная бронь', d2_f3: 'Мгновенный переключатель EN / RU',
+        d3_tag: 'Ремонт и выездной сервис', d3_sub: 'Климат, сантехника и ремонт 24/7 • Чикаго',
+        d3_desc: 'Дизайн с высоким уровнем доверия для сервисных компаний с быстрым расчётом и приёмом заявок.',
+        d3_f1: 'Мгновенный расчёт стоимости по задаче', d3_f2: 'Реальные отзывы и гарантия работ', d3_f3: 'Мгновенный переключатель EN / RU',
+        p_title: 'Понятные и честные тарифы', p_sub: 'Без ежемесячной абонплаты за конструктор. Сайт готов к запуску на вашем домене.',
+        t1_name: 'Старт Лендинг', t1_desc: '1-страничный адаптивный сайт, 1 язык, форма заявки / кнопка WhatsApp, срок 48 часов.',
+        t2_name: 'Бизнес Про (Популярный)', t2_desc: 'Индивидуальный дизайн, калькулятор или форма записи, 2 языка EN/RU, базовая SEO-настройка.',
+        t3_name: 'Под ключ + заявки в Telegram', t3_desc: 'Всё из Про + подключение домена, мгновенные заявки в Telegram/почту, 30 дней поддержки.',
+        footer: '© 2026 WebCraft Studio • Современные продающие лендинги'
+      }
+    };
+    function setLang(lang) {
+      const l = DICT[lang] ? lang : 'en';
+      document.documentElement.lang = l;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (DICT[l][key]) el.textContent = DICT[l][key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === l);
+      });
+      try { localStorage.setItem('wc_lang', l); } catch {}
+    }
+    const urlLang = new URLSearchParams(location.search).get('lang');
+    setLang(urlLang || localStorage.getItem('wc_lang') || 'en');
+  </script>
+</body>
+</html>
